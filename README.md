@@ -13,13 +13,26 @@ This repository records my learning journey in Python and cryptography.
 
 ### Week 01: Python and Cryptography Basics
 
-- [x] Day 01: Cryptography concepts, UTF-8, bytes, and hexadecimal
-- [x] Day 02: Binary, hexadecimal, XOR, and byte-wise XOR experiments
-- [x] Day 03: SHA-256, the avalanche effect, and encoding vs. encryption vs. hashing
-- [ ] Day 04: Integrate the experiments into a message-processing tool
-- [ ] Day 05: Complete the weekly mini-project
-- [ ] Day 06: Review and test
-- [ ] Day 07: Write the weekly report
+- ✅ Day 01: Cryptography concepts, UTF-8, bytes, and hexadecimal
+- ✅ Day 02: Binary, hexadecimal, XOR, and byte-wise XOR experiments
+- ✅ Day 03: SHA-256, the avalanche effect, and encoding vs. encryption vs. hashing
+- ✅ Day 04: Build an interactive message-processing tool with input validation
+- ⬜ Day 05: Refine the weekly mini-project and document how to use it
+- ⬜ Day 06: Review and complete the knowledge test
+- ⬜ Day 07: Write the weekly report
+
+## Current Skills
+
+- Basic Python syntax
+- Strings, bytes, and UTF-8
+- Binary and hexadecimal representation
+- Base64 encoding and decoding
+- SHA-256 hashing
+- Avalanche-effect analysis
+- Byte-wise XOR operations
+- User input and validation
+- Basic exception handling with `try` and `except`
+- Basic Git and GitHub workflow
 
 ## Repository Structure
 
@@ -33,3 +46,6 @@ week01/
 ├── day03_notes.md
 └── day03.1_hashlib.py
 └── day03.2_message_tools.py
+├── day04_notes.md
+└── day04.1_input.py
+└── day04.2_interactive_processing.py
