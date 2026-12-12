@@ -7,7 +7,7 @@
 - ✅ Day 03: SHA-256, the avalanche effect, and encoding vs. encryption vs. hashing
 - ✅ Day 04: Build an interactive message-processing tool with input validation
 - ✅ Day 05: Split the project into modules and add function and boundary tests
-- ⬜ Day 06: Review and complete the knowledge test
+- ✅ Day 06: Review Python and cryptography fundamentals; explore AES structure and core transformations
 - ⬜ Day 07: Write the weekly report
 
 ## Current Skills
@@ -21,7 +21,10 @@
 - User input and validation
 - Exception handling with `raise`, `try`, `except`, `else`, and `finally`
 - Python modules and imports
-- Basic assertions and boundary testing
+- Assertions and boundary testing
+- AES block and state structure
+- AES transformations: SubBytes, ShiftRows, MixColumns, and AddRoundKey
+- Basic AES finite-field multiplication
 - Basic Git and GitHub workflow
 
 ## Repository Structure
@@ -43,3 +46,5 @@ week01/
 ├── day05_2_message_tools.py
 ├── day05_3_test_crypto_utils.py
 └── day05_notes.md
+├── day06_AES.py
+├── day06_notes.md
