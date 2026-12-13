@@ -8,8 +8,7 @@
 - ✅ Day 04: Build an interactive message-processing tool with input validation
 - ✅ Day 05: Split the project into modules and add function and boundary tests
 - ✅ Day 06: Review Python and cryptography fundamentals; explore AES structure and core transformations
-- ⬜ Day 07: Write the weekly report
-
+- ✅ Day 07: Study AES MixColumns and complete the Week 01 learning report
 ## Current Skills
 
 - Basic Python syntax, functions, and type hints
@@ -26,6 +25,9 @@
 - AES transformations: SubBytes, ShiftRows, MixColumns, and AddRoundKey
 - Basic AES finite-field multiplication
 - Basic Git and GitHub workflow
+- AES state matrix and core transformations
+- Basic AES finite-field multiplication and MixColumns calculations
+- Weekly learning documentation
 
 ## Repository Structure
 
@@ -48,3 +50,4 @@ week01/
 └── day05_notes.md
 ├── day06_AES.py
 ├── day06_notes.md
+└── week01_report.md

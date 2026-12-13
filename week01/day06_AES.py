@@ -60,12 +60,48 @@ def multiply_by_02(value:int)->int:
 def multiply_by_03(value:int)->int:
     return multiply_by_02(value)^value
 
+def mix_single_column(column: list[int]) -> list[int]:
+    if len(column) != 4:
+        raise ValueError("A column must contain exactly 4 bytes")
+
+    a0, a1, a2, a3 = column
+
+    b0 = multiply_by_02(a0) ^ multiply_by_03(a1) ^ a2 ^ a3
+    b1 = a0 ^ multiply_by_02(a1) ^ multiply_by_03(a2) ^ a3
+    b2 = a0 ^ a1 ^ multiply_by_02(a2) ^ multiply_by_03(a3)
+    b3 = multiply_by_03(a0) ^ a1 ^ a2 ^ multiply_by_02(a3)
+
+    return [b0, b1, b2, b3]
+
+
+def mix_columns(state: list[list[int]]) -> list[list[int]]:
+    mix_result = [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+    ]
+
+    for column_index in range(4):
+        column = [
+            state[row_index][column_index]
+            for row_index in range(4)
+        ]
+
+        mixed_column = mix_single_column(column)
+
+        for row_index in range(4):
+            mix_result[row_index][column_index] = mixed_column[row_index]
+
+    return mix_result
+
 
 round_key=data_to_state(range(16))    
 state=data_to_state(range(16))
 shifted_state=shift_rows(state)
 restored_state=inv_shift_rows(shifted_state)
 add_result=add_round_key(restored_state,round_key)
+mix_result=mix_columns(state)
 # sub_bytes_result=sub_bytes(state)
 number=multiply_by_02(0x57)
 print("状态矩阵为：",state)
@@ -74,3 +110,4 @@ print("InvShiftRows后的矩阵为:",restored_state)
 print("AddAroundKey后的矩阵为:",add_result)
 #print("SubBytes后的矩阵为:",sub_bytes_result)
 print(f"number = {number} ({number:#04x})")
+print("MixColumn后的矩阵为:",mix_result)

@@ -268,6 +268,36 @@ AES 会把每一列的 4 个字节一起处理。它不是简单地把相邻字�
 乘以 02规则：最高位是 0→ 左移一位；最高位是 1→ 左移一位，保留低 8 位，再 XOR 0x1b
 这个 0x1b 是 AES 有限域运算中的约简常数。它在计算中的作用：让结果仍然保持在一个字节范围内。
 AES 中乘以 03 可以用乘以 02 加 XOR 原字节来算：byte × 03 = (byte × 02) XOR byte
+
+AES 规定输出的四个字节这样计算：
+b0 = (02 × a0) XOR (03 × a1) XOR a2 XOR a3
+b1 = a0 XOR (02 × a1) XOR (03 × a2) XOR a3
+b2 = a0 XOR a1 XOR (02 × a2) XOR (03 × a3)
+b3 = (03 × a0) XOR a1 XOR a2 XOR (02 × a3)
+
+mix_columns(state)和 mix_single_column()的配合流程：
+mix_columns(state)
+    │
+    ├─ 取第 0 列 → mix_single_column() → 放回 result 第 0 列
+    ├─ 取第 1 列 → mix_single_column() → 放回 result 第 1 列
+    ├─ 取第 2 列 → mix_single_column() → 放回 result 第 2 列
+    └─ 取第 3 列 → mix_single_column() → 放回 result 第 3 列
+
+MixColumns 流程:
+一个状态矩阵
+    ↓
+按列取出 4 个字节
+    ↓
+mix_single_column(column)
+    ↓
+通过 AES 规则计算出 4 个新字节
+    ↓
+把结果放回新矩阵的同一列
+    ↓
+处理完全部 4 列
+    ↓
+返回新矩阵
+
 # 8.AES加密流程
 16 字节明文
     ↓
